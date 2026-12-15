@@ -32,9 +32,9 @@ inflates the winner.
 
 ## What the math is, and what's new
 
-The statistics are not mine. The Probabilistic Sharpe Ratio (Bailey & López de Prado, 2012) and
-the Deflated Sharpe Ratio (Bailey & López de Prado, 2014) correct a Sharpe ratio for sample
-length, non-normal returns and the number of trials behind it. The wider multiple-testing
+The statistics are not mine. The Probabilistic Sharpe Ratio (Bailey & López de Prado, 2012)
+corrects a Sharpe ratio for sample length and non-normal returns. The Deflated Sharpe Ratio
+(Bailey & López de Prado, 2014) adds the number of trials behind it. The wider multiple-testing
 literature has made the same point for decades. Later work in the same line clusters correlated
 trials into an effective number of independent ones, which the receipt also uses.
 
@@ -63,9 +63,10 @@ Same strategy, same returns. The only thing that changed is who supplied the tri
 ## Where this comes from
 
 Ophir, the platform I built, does the within-study half of this: both-blocks testing, a
-family-wise null across a study's cells, demeaning, independent-observation counts. It does **not**
-have a ledger that persists across studies, which is why ideas kept passing and then failing once I
-added a check. See [`../pseudocode/validation-gate.md`](../pseudocode/validation-gate.md): Part 1 is what
+family-wise null across a study's cells, demeaning, independent-observation counts. Those checks were
+refined one miss at a time, and each only ever saw one study. Ophir does **not** have a ledger that
+persists across studies. That ledger closes the cross-study blind spot the refinements can't
+reach. See [`../pseudocode/validation-gate.md`](../pseudocode/validation-gate.md): Part 1 is what
 Ophir does today, Part 2 is what a platform would add. The cases are in
 [`../evidence/field-notes.md`](../evidence/field-notes.md).
 

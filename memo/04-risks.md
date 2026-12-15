@@ -73,9 +73,9 @@ large search.
   asset and holding period, so the receipt lists which methods ran instead of implying one
   universal test.
 
-Even a strict gate gets fooled when it only sees one study, as
-[`../evidence/field-notes.md`](../evidence/field-notes.md) shows. The ledger fixes that blind spot.
-It doesn't make the gate infallible.
+The checks in [`../evidence/field-notes.md`](../evidence/field-notes.md) were refined one miss at
+a time, and each only ever saw one study. The ledger closes that cross-study blind spot. It doesn't
+make the gate infallible, and it wouldn't have caught every miss there on its own.
 
 ---
 
