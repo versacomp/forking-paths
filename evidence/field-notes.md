@@ -1,7 +1,7 @@
 # Field notes: four ideas that looked real
 
 These cases come from building Ophir, a private trading platform with an ML backtester and an AI
-agent that waits for human approval before it acts. Over 40+ closed experiments, I tested trading
+agent that waits for human approval before it acts. Across more than 25 research premises, I tested trading
 ideas against a validation gate that grew stricter as I went.
 
 **The gate was not a fixed filter that caught everything.** In the first three cases below, an
