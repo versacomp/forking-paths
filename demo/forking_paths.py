@@ -11,11 +11,15 @@ All Sharpe values here are per-period (daily), not annualized.
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import os
 import shutil
 import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 from statistics import NormalDist
 
@@ -146,3 +150,122 @@ def write_trial_history(repo: Path, strategies: np.ndarray, seed: int) -> None:
 def count_trials(repo: Path) -> int:
     """Number of trials recorded: commits reachable from ``refs/heads/main``."""
     return int(_run_git(Path(repo), "rev-list", "--count", BRANCH).strip())
+
+
+PASS_THRESHOLD = 0.95
+DAILY_VOL = 0.01
+
+
+def generate_strategies(n_trials: int, seed: int, n_days: int = 1260) -> np.ndarray:
+    """Pure-noise strategies: ``n_trials`` rows of N(0, 0.01) daily returns."""
+    rng = np.random.default_rng(seed)
+    return rng.normal(0.0, DAILY_VOL, size=(n_trials, n_days))
+
+
+@dataclass(frozen=True)
+class Receipt:
+    trials_observed: int
+    best_trial: int  # 1-based, matches trial_0001 numbering
+    headline_sharpe: float  # annualized
+    psr_self_reported: float  # N = 1
+    dsr_observed: float
+    passes_self_reported: bool
+    passes_observed: bool
+
+
+def run(n_trials: int, seed: int, n_days: int = 1260) -> Receipt:
+    """Generate noise, record it as git history, then judge the best trial."""
+    strategies = generate_strategies(n_trials, seed, n_days)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        repo = Path(tmp) / "trials"
+        write_trial_history(repo, strategies, seed)
+        trials_observed = count_trials(repo)
+
+    sharpes = np.array([sharpe(row) for row in strategies])
+    best = int(np.argmax(sharpes))
+    best_returns = strategies[best]
+    sr_variance = float(np.var(sharpes, ddof=1)) if n_trials > 1 else 0.0
+
+    skew, kurt = moments(best_returns)
+    psr = probabilistic_sharpe(float(sharpes[best]), 0.0, n_days, skew, kurt)
+    dsr = deflated_sharpe(best_returns, trials_observed, sr_variance)
+    return Receipt(
+        trials_observed=trials_observed,
+        best_trial=best + 1,
+        headline_sharpe=float(sharpes[best]) * math.sqrt(ANNUALIZATION),
+        psr_self_reported=psr,
+        dsr_observed=dsr,
+        passes_self_reported=psr >= PASS_THRESHOLD,
+        passes_observed=dsr >= PASS_THRESHOLD,
+    )
+
+
+def format_receipt(r: Receipt) -> str:
+    """Render the validation receipt as plain ASCII."""
+    rule = "=" * 64
+    thin = "-" * 64
+    verdict = (
+        "distinguishable from luck"
+        if r.passes_observed
+        else "not distinguishable from luck"
+    )
+    shown = "PASS" if r.passes_self_reported else "FAIL"
+    known = "PASS" if r.passes_observed else "FAIL"
+    lines = [
+        rule,
+        "  FORKING PATHS - validation receipt",
+        rule,
+        "",
+        "  What the author shows",
+        thin,
+        f"  Best strategy:               trial_{r.best_trial:04d}",
+        f"  Headline Sharpe (annual):    {r.headline_sharpe:>8.2f}",
+        f"  PSR, 1 trial reported:       {r.psr_self_reported:>8.3f}   [{shown}]",
+        "",
+        "  What the platform knows",
+        thin,
+        f"  Trials observed in history: {r.trials_observed}",
+        f"  Deflated Sharpe (DSR):       {r.dsr_observed:>8.3f}   [{known}]",
+        f"  Verdict: {verdict}",
+        "",
+        rule,
+        "  Every strategy here is pure noise. Method: Bailey & Lopez de Prado",
+        "  (PSR 2012, Deflated Sharpe Ratio 2014).",
+        rule,
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _min_int(minimum: int):
+    def parse(text: str) -> int:
+        try:
+            value = int(text)
+        except ValueError:
+            raise argparse.ArgumentTypeError(f"invalid int value: {text!r}") from None
+        if value < minimum:
+            raise argparse.ArgumentTypeError(f"must be >= {minimum}")
+        return value
+
+    return parse
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="forking_paths",
+        description="Show a pure-noise strategy collapse once its trial count is applied.",
+    )
+    parser.add_argument("--trials", type=_min_int(1), default=200, help="strategies tried (default 200)")
+    parser.add_argument("--seed", type=int, default=42, help="random seed (default 42)")
+    parser.add_argument("--days", type=_min_int(3), default=1260, help="days per strategy (default 1260)")
+    args = parser.parse_args(argv)
+    try:
+        receipt = run(args.trials, args.seed, args.days)
+    except GitUnavailable:
+        print("error: git is required to run this demo", file=sys.stderr)
+        return 1
+    sys.stdout.write(format_receipt(receipt))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

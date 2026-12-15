@@ -1,0 +1,20 @@
+================================================================
+  FORKING PATHS - validation receipt
+================================================================
+
+  What the author shows
+----------------------------------------------------------------
+  Best strategy:               trial_0016
+  Headline Sharpe (annual):        1.47
+  PSR, 1 trial reported:          0.999   [PASS]
+
+  What the platform knows
+----------------------------------------------------------------
+  Trials observed in history: 200
+  Deflated Sharpe (DSR):          0.680   [FAIL]
+  Verdict: not distinguishable from luck
+
+================================================================
+  Every strategy here is pure noise. Method: Bailey & Lopez de Prado
+  (PSR 2012, Deflated Sharpe Ratio 2014).
+================================================================

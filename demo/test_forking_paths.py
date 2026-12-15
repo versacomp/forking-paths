@@ -6,6 +6,7 @@ from statistics import NormalDist
 import numpy as np
 import pytest
 
+import forking_paths
 from forking_paths import (
     GitUnavailable,
     count_trials,
@@ -14,6 +15,9 @@ from forking_paths import (
     moments,
     probabilistic_sharpe,
     sharpe,
+    format_receipt,
+    main,
+    run,
     write_trial_history,
 )
 
@@ -97,3 +101,44 @@ def test_missing_git_raises(tmp_path, monkeypatch):
         write_trial_history(tmp_path / "repo", _strategies(3), seed=7)
     with pytest.raises(GitUnavailable):
         count_trials(tmp_path / "repo")
+
+
+def test_run_is_deterministic():
+    assert run(200, 42) == run(200, 42)
+
+
+def test_observed_count_comes_from_git(monkeypatch):
+    assert run(50, 1).trials_observed == 50
+    monkeypatch.setattr(forking_paths, "count_trials", lambda repo: 999)
+    assert run(50, 1).trials_observed == 999
+
+
+def test_contrast_holds_for_every_seed():
+    for seed in range(20):
+        r = run(200, seed)
+        assert r.passes_self_reported
+        assert not r.passes_observed
+
+
+def test_receipt_text():
+    text = format_receipt(run(200, 42))
+    for needle in (
+        "What the author shows",
+        "What the platform knows",
+        "Trials observed in history: 200",
+        "not distinguishable from luck",
+    ):
+        assert needle in text
+
+
+def test_cli_rejects_bad_args():
+    for args in (["--trials", "0"], ["--days", "2"]):
+        with pytest.raises(SystemExit) as exc:
+            main(args)
+        assert exc.value.code == 2
+
+
+def test_cli_git_missing(capsys, monkeypatch):
+    monkeypatch.setenv("PATH", "")
+    assert main([]) == 1
+    assert capsys.readouterr().err == "error: git is required to run this demo\n"
