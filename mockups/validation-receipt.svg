@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="884" viewBox="0 0 880 884" role="img" aria-labelledby="t d">
+  <title id="t">Validation receipt mockup</title>
+  <desc id="d">Illustrative methodology page with a validation receipt: headline Sharpe 1.47, deflated Sharpe 0.680 fails, 200 trials observed, verdict not distinguishable from luck.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; font-size: 15px; }
+    .mono { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; }
+    .muted { fill: #57606a; font-size: 13px; }
+    .h { font-weight: 700; font-size: 13px; fill: #57606a; letter-spacing: 1px; }
+    .lab { fill: #57606a; }
+    .val { font-weight: 600; }
+    .pass { fill: #116329; font-weight: 700; }
+    .fail { fill: #a40e26; font-weight: 700; }
+    .rule { stroke: #d0d7de; stroke-width: 1; }
+  </style>
+  <rect x="0" y="0" width="880" height="884" fill="#ffffff"/>
+
+  <!-- generic header -->
+  <rect x="0" y="0" width="880" height="44" fill="#f6f8fa"/>
+  <line x1="0" y1="44" x2="880" y2="44" class="rule"/>
+  <text x="32" y="28" class="muted">Methodology page - illustrative (not a real page)</text>
+
+  <text x="32" y="86" style="font-size:24px;font-weight:700">Example Methodology (trial_0016)</text>
+  <text x="32" y="110" class="muted">Published version 1 · fictional example built from the demo's pure-noise winner</text>
+
+  <!-- listing card badge -->
+  <text x="32" y="148" class="h">LISTING CARD BADGE</text>
+  <rect x="32" y="158" width="420" height="36" rx="18" fill="#ffebe9" stroke="#a40e26" stroke-width="1.5"/>
+  <text x="52" y="181" class="fail" style="font-size:14px">Not distinguishable from luck · 200 trials observed</text>
+
+  <!-- receipt card -->
+  <rect x="32" y="224" width="816" height="620" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <text x="56" y="256" style="font-size:18px;font-weight:700">Validation receipt</text>
+  <text x="824" y="256" text-anchor="end" class="muted">published version 1</text>
+  <line x1="32" y1="270" x2="848" y2="270" class="rule"/>
+
+  <!-- headline -->
+  <text x="56" y="296" class="h">HEADLINE METRIC</text>
+  <text x="56" y="322" class="lab">Sharpe (annual)</text>
+  <text x="400" y="322" class="val mono">1.47</text>
+  <text x="56" y="346" class="lab">PSR, 1 trial reported</text>
+  <text x="400" y="346" class="val mono">0.999</text>
+  <text x="480" y="346" class="pass">[PASS]</text>
+  <line x1="56" y1="364" x2="824" y2="364" class="rule"/>
+
+  <!-- corrected -->
+  <text x="56" y="388" class="h">CORRECTED METRIC</text>
+  <text x="56" y="414" class="lab">Deflated Sharpe (DSR)</text>
+  <text x="400" y="414" class="val mono">0.680</text>
+  <text x="480" y="414" class="fail">[FAIL]</text>
+  <text x="56" y="438" class="lab">Verdict</text>
+  <text x="400" y="438" class="fail">Not distinguishable from luck</text>
+  <line x1="56" y1="456" x2="824" y2="456" class="rule"/>
+
+  <!-- trials -->
+  <text x="56" y="480" class="h">OBSERVED TRIALS / EFFECTIVE TRIALS</text>
+  <text x="56" y="506" class="lab">Trials observed in history</text>
+  <text x="400" y="506" class="val mono">200</text>
+  <text x="56" y="530" class="lab">Effective independent trials</text>
+  <text x="400" y="530" class="val mono">200</text>
+  <line x1="56" y1="548" x2="824" y2="548" class="rule"/>
+
+  <!-- ledger -->
+  <text x="56" y="572" class="h">LEDGER COMPLETENESS</text>
+  <text x="56" y="598" class="lab">Coverage</text>
+  <text x="400" y="598" class="val">Full: 200 of 200 trials recorded natively, 0 imported</text>
+  <line x1="56" y1="616" x2="824" y2="616" class="rule"/>
+
+  <!-- held-out -->
+  <text x="56" y="640" class="h">HELD-OUT RESULT</text>
+  <text x="56" y="666" class="lab">Out-of-search period</text>
+  <text x="400" y="666" class="val">Pending: fills in after publishing</text>
+  <line x1="56" y1="684" x2="824" y2="684" class="rule"/>
+
+  <!-- methods -->
+  <text x="56" y="708" class="h">VALIDATION METHODS APPLIED</text>
+  <text x="56" y="732" class="lab">Deflation</text>
+  <text x="400" y="732" class="val">Applied</text>
+  <text x="56" y="756" class="lab">Both-blocks</text>
+  <text x="400" y="756" class="val">Pending (needs the held-out period)</text>
+  <line x1="56" y1="774" x2="824" y2="774" class="rule"/>
+
+  <!-- sign-off -->
+  <text x="56" y="798" class="h">PUBLISH SIGN-OFF</text>
+  <text x="56" y="822" class="lab">Approved by</text>
+  <text x="400" y="822" class="val">A person, with this receipt in front of them</text>
+
+  <text x="32" y="866" class="muted">Illustrative example. Every strategy in the demo is pure noise; nothing here implies a trading edge.</text>
+</svg>
