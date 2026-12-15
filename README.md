@@ -1,14 +1,16 @@
 # Forking paths
 
 **The number every backtest correction needs is how many variants were tried before the winner, and
-nobody reports it honestly.** A platform that hosts the version history of investment methodologies
-already records that number, so it could put a search-corrected score on every published strategy.
+nobody reports it honestly.** A platform that hosts the edit history of investment methodologies
+can observe that number for itself, so it could put a search-corrected score on every published
+strategy.
 
 This is a product proposal for a methodology platform like Tilt: a **validation receipt** on each
-published version, computed from a trial ledger that the version history writes on its own. It
-comes from building Ophir, a private trading platform with an ML backtester and an AI agent that
-waits for human approval. Ophir's validation checks work within a single study; the ledger across
-studies is the proposal, and Ophir appears here only as generalized pseudocode.
+published version, computed from a trial ledger that the edit history could write on its own, if
+the platform keeps that history. It comes from building Ophir, a private trading platform with an
+ML backtester and an AI agent that waits for human approval. Ophir's validation checks work within
+a single study; the ledger across studies is the proposal, and Ophir appears here only as
+generalized pseudocode.
 
 ## See it in one run
 
