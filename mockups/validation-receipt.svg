@@ -24,7 +24,7 @@
 
   <!-- listing card badge -->
   <text x="32" y="148" class="h">LISTING CARD BADGE</text>
-  <rect x="32" y="158" width="420" height="36" rx="18" fill="#ffebe9" stroke="#a40e26" stroke-width="1.5"/>
+  <rect x="32" y="158" width="480" height="36" rx="18" fill="#ffebe9" stroke="#a40e26" stroke-width="1.5"/>
   <text x="52" y="181" class="fail" style="font-size:14px">Not distinguishable from luck · 200 trials observed</text>
 
   <!-- receipt card -->
@@ -62,7 +62,7 @@
   <!-- ledger -->
   <text x="56" y="572" class="h">LEDGER COMPLETENESS</text>
   <text x="56" y="598" class="lab">Coverage</text>
-  <text x="400" y="598" class="val">Full: 200 of 200 trials recorded natively, 0 imported</text>
+  <text x="400" y="598" class="val">Full: 200 of 200 native, 0 imported</text>
   <line x1="56" y1="616" x2="824" y2="616" class="rule"/>
 
   <!-- held-out -->

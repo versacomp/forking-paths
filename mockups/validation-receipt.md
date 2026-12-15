@@ -42,7 +42,7 @@ Not distinguishable from luck · 200 trials observed
     Effective independent trials ....... 200
 
   Ledger completeness
-    Full: 200 of 200 trials recorded natively, 0 imported
+    Full: 200 of 200 native, 0 imported
 
   Held-out result
     Pending: fills in after publishing
