@@ -13,7 +13,7 @@ agents, and a human publish gate.
 | Field                                  | What it shows                                                                                         |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Headline metric**                    | The backtest Sharpe the author would show anyway.                                                     |
-| **Corrected metric**                   | Deflated Sharpe: the chance the headline beats the best that luck would produce, with a plain verdict. |
+| **Corrected metric**                   | Deflated Sharpe: how confident we can be that the true Sharpe exceeds the best that luck alone would produce, with a plain verdict. |
 | **Observed trials / effective trials** | The raw count from the history, and the number of independent trials after clustering correlated ones. |
 | **Ledger completeness**                | How much of the history the platform saw natively, versus imported or squashed.                       |
 | **Held-out result**                    | Performance on a period the search didn't use, and whether it agrees in sign with training.           |

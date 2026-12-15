@@ -1,9 +1,9 @@
 # Forking paths
 
-**The number every backtest correction needs is how many variants were tried before the winner, and
-nobody reports it honestly.** A platform that hosts the edit history of investment methodologies
-can observe that number for itself, so it could put a search-corrected score on every published
-strategy.
+**The number every correction for search bias needs is how many variants were tried before the
+winner, and nobody can report it reliably.** A platform that hosts the edit history of investment
+methodologies can observe that number for itself, so it could put a search-corrected score on every
+published strategy.
 
 This is a product proposal for a methodology platform like Tilt: a **validation receipt** on each
 published version, computed from a trial ledger that the edit history could write on its own, if
@@ -46,6 +46,12 @@ corrects for sample length and non-normal returns; the Deflated Sharpe Ratio (Ba
 Prado, 2014) adds the trial count. What's new is where the count comes from: the platform's own
 version history, not the author.
 
+Why now: AI agents can run thousands of variants in an afternoon, so the count has to be kept by
+the system, with trial budgets for agents and a person signing off before anything is published.
+The obvious objection is that authors will simply search off-platform. They can, and it shows: an
+imported or squashed history lowers the receipt's ledger-completeness score, so the missing search
+is visible rather than hidden.
+
 ## The receipt
 
 What a published methodology's page could show. An illustrative mockup using the demo's winner,
@@ -65,8 +71,8 @@ Text version: [`mockups/validation-receipt.md`](mockups/validation-receipt.md).
 
 Behind the memo:
 
-- [Field notes](evidence/field-notes.md): four ideas from building Ophir that passed the checks in
-  place at the time, and the tests that overturned them.
+- [Field notes](evidence/field-notes.md): four cases from building Ophir: ideas that passed the
+  checks of the time, or would have under a weaker gate, and the tests that caught them.
 - [The validation gate, generalized](pseudocode/validation-gate.md): Part 1 is what Ophir does
   today within one study; Part 2 is the cross-study ledger it does not have.
 - [The demo](demo/forking_paths.py) and its [tests](demo/test_forking_paths.py).

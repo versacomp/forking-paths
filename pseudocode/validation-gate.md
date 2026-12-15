@@ -2,7 +2,8 @@
 
 Two parts, kept apart on purpose.
 
-- **Part 1 is what Ophir does today.** Every check runs *inside one study*.
+- **Part 1 is what Ophir does today.** Every check runs *inside one study*, applied study by
+  study; not every check applies to every asset.
 - **Part 2 is the proposal.** A trial ledger that persists *across* studies, fed by version
   history. Ophir does not have this.
 
@@ -25,6 +26,8 @@ Gate.evaluate(study):
 
     # 1. Score against drift, not against zero.
     #    On a trending asset, an always-long rule looks like skill.
+    #    The full-sample mean is an evaluation benchmark, not a forecast: it says
+    #    what holding the asset earned over this window, so nothing is traded on it.
     for trial in study.trials:
         drift = mean(trial.forward_returns)
         trial.train_returns   = trial.signal.train   * (trial.forward_returns.train   - drift)
@@ -45,6 +48,9 @@ Gate.evaluate(study):
 
     # 4. Family-wise null over every cell in this study.
     #    Ask how good the BEST cell looks when nothing has an edge.
+    #    score(t) = abs(sharpe(t.train_obs ++ t.heldout_obs)); score(t, flips) is the
+    #    same with the null's random sign flips applied. abs, because a consistent loser
+    #    can be traded inverted.
     null_best = []
     repeat N_PERMUTATIONS times:
         flips = random_signs(per_block)     # one shared draw, applied to every cell;
@@ -73,8 +79,8 @@ search history lived in the researcher's head.
 
 ## Part 2: What the platform would add (the proposal)
 
-Ophir does not do this. It is what a platform that hosts the version history could do, because it
-already sees every trial.
+Ophir does not do this. It is what a platform that records every edit to a methodology's version
+history could do, because it would see every trial.
 
 ```text
 Ledger:                                     # one per methodology lineage, append-only
@@ -83,22 +89,26 @@ Ledger:                                     # one per methodology lineage, appen
 LedgerEntry:
     version_id                              # a commit, fork or branch tip
     parent_id
-    is_trial                                # parameter or logic change, not a cosmetic edit
+    is_trial                                # distinct rule set with an observed result
     headline_sharpe
     origin                                  # native to the platform, or imported history
 
 on version_committed(version):
-    if is_trial(version):                   # backtest result changed, not just a comment
+    if is_trial(version):                   # new rule set, backtest run: not cosmetic, not a re-run
         ledger.append(LedgerEntry(version, ...))
 
 Gate.receipt(methodology):
     trials       = ledger.trials_for(methodology.lineage)      # forks and branches included
     raw_count    = len(trials)
-    effective    = cluster_correlated(trials)                  # tweaks of one idea count once-ish
-    sr_variance  = variance(t.headline_sharpe for t in trials)
+    clusters     = cluster_correlated(trials)                  # tweaks of one idea count once-ish
+    effective    = len(clusters)
+    # Spread over cluster representatives, not raw trials: padding a lineage with
+    # near-duplicates would shrink it, lower the luck bar and ease a pass.
+    sr_variance  = variance(c.representative_sharpe for c in clusters)
 
     # Deflated Sharpe Ratio (Bailey & López de Prado, 2014):
-    # how likely the winner's Sharpe beats the best you'd expect from `effective` tries of luck.
+    # how confident we can be that the true Sharpe exceeds the best that luck alone would
+    # produce across `effective` tries.
     corrected    = deflated_sharpe(methodology.headline_sharpe, effective, sr_variance,
                                    methodology.sample_length, skew, kurtosis)
 
@@ -109,7 +119,8 @@ Gate.receipt(methodology):
                    trials_observed = raw_count,
                    trials_effective= effective,
                    completeness    = completeness,
-                   heldout         = Part1_gate(methodology.study),
+                   # Pending at publish. Part 1 checks feed "methods applied", not this field.
+                   heldout         = post_publish_record(methodology.version),
                    signed_off_by   = human_publish_approval(methodology))
 ```
 

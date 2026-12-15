@@ -27,7 +27,7 @@ luck alone, given how many tries came before it. Family-wise nulls do the same f
 parameter cells.
 
 Every correction for the search needs the same input: **how many trials came before this one.**
-That is the number nobody reports honestly.
+That is the number nobody can report reliably.
 
 ## Why a self-reported count can't be trusted
 

@@ -1,11 +1,11 @@
 # 2. The insight: version history is the trial ledger
 
-**A platform that hosts the version history of a methodology already observes the number every
-correction needs.** Each saved change that alters a backtest is a trial. The history of a
-methodology, its edits, remixes and published versions, is a multiple-testing ledger that writes
-itself.
+**A platform that records every edit to a methodology already observes the number every
+correction needs.** Each distinct rule set whose backtest is run is a trial. Kept in full, the
+history of a methodology, its edits, remixes and published versions, is a multiple-testing ledger
+the platform can keep on its own.
 
-Nobody has to report a trial count. The platform reads it off the history.
+Nobody has to report a trial count. Where that history is recorded, the platform reads it off.
 
 ## Mapping the history to trials
 
@@ -16,16 +16,15 @@ below is written in generic terms and assumes that history can be recorded.
 
 | Event in the methodology's history                     | Counts as a trial?                                   |
 | ------------------------------------------------------ | ---------------------------------------------------- |
-| Edit to rules or parameters that changes the backtest  | Yes                                                  |
-| Backtest run on a new rule set                         | Yes, once per distinct rule set                      |
+| Edit to rules or parameters, once its backtest is run  | Yes, once per distinct rule set whose result is seen |
 | Re-running an unchanged rule set                       | No: same rules, same trial                           |
 | Name, description or note edit                         | No: cosmetic                                         |
 | Remix (a copy that starts its own line of edits)       | Yes for new edits; inherits the parent's count       |
 | Branch or fork explored and abandoned                  | Yes: abandoned variants are the trials that matter most |
 | Published version                                      | The candidate being scored, against everything above |
 
-The rule of thumb: **if the backtest result could change, it's a trial.** That is checkable by
-the platform, because the platform runs the backtest.
+The rule of thumb: **a trial is a distinct rule set whose result was observed.** That is checkable
+by the platform, because the platform runs the backtest.
 
 The abandoned variants matter most. They are exactly what an author forgets, and exactly what
 inflates the winner.

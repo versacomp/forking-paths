@@ -4,11 +4,11 @@ These cases come from building Ophir, a private trading platform with an ML back
 agent that waits for human approval before it acts. Across more than 25 research premises, I tested trading
 ideas against a validation gate that grew stricter as I went.
 
-**The gate was not a fixed filter that caught everything.** In the first three cases below, an
-idea first *passed* the checks in place at the time, and a stricter test was added after the miss.
-No idea survives the gate as it stands now. Even a careful solo researcher's checks kept getting
-fooled, because each check only saw one study and never the whole search. That is the gap a trial
-ledger closes.
+**The gate was not a fixed filter that caught everything.** In cases 1 and 2, and in the study
+that opens case 3, an idea first *passed* the checks in place at the time, and a stricter test was
+added after the miss. No idea survives the gate as it stands now. The checks were refined one miss
+at a time, each only ever saw one study, and none could see the whole search. That cross-study
+blind spot is the gap a trial ledger closes.
 
 Only performance ratios, test statistics and pass counts appear here. Parameters and code stay
 private.
@@ -21,8 +21,8 @@ private.
 sweep of 36 parameter combinations produced 4 that cleared every gate then in use: positive in
 both the training block and the held-out block, above a permutation null, and still positive
 after dropping the single best day. The best combination had a training Sharpe of +0.104. It was
-the first result in the whole search to pass held-out, null and best-day checks with a positive
-training block.
+the first result in the whole search to pass the held-out, null and best-day checks together with
+a positive training block.
 
 **What overturned it.** The permutation null was being applied one combination at a time. Built
 that way, it was weak: it reduced to only two distinct shuffles, and it never compared the
@@ -39,11 +39,11 @@ the winner had.
 
 ## 2. Daily mean reversion (euro FX micro futures)
 
-**Looked like.** The first real edge of the search. A screen of 25 cells (5 lookbacks by 5
-holding periods) found 5 that passed in both the training and held-out blocks, against a
-shuffle null whose 95th percentile was 2. The passers formed a tidy cluster at long lookbacks and
-long holding periods. The strongest cell had a training Sharpe of +0.486 and a held-out Sharpe of
-+0.553, with the same sign in both.
+**Looked like.** It looked like the first real edge of the search. A screen of 25 cells (5
+lookbacks by 5 holding periods) found 5 that passed in both the training and held-out blocks,
+against a shuffle null whose 95th percentile was 2. The passers formed a tidy cluster at long
+lookbacks and long holding periods. The strongest cell had a training Sharpe of +0.486 and a
+held-out Sharpe of +0.553, with the same sign in both.
 
 **What overturned it.** The forward returns overlapped: a multi-week holding period measured
 every day shares most of its days with its neighbours. About 189 training rows held only about 12
@@ -67,9 +67,9 @@ receipt should report *effective* trials alongside the raw count.
 
 **Looked like.** This check had already been learned once. An earlier study of intraday FX
 momentum reported 2 passing cells. Both had a training Sharpe near zero and a large held-out
-Sharpe from a small, overlapping held-out sample. The gate at the time only required the held-out
-Sharpe to clear the bar. After that miss, it was changed to require **both** blocks to clear it,
-and the 2 passes disappeared.
+Sharpe from a small, overlapping held-out sample. Under the gate at the time, only the held-out
+Sharpe had to clear the bar; training only had to point the same way. After that miss, it was
+changed to require **both** blocks to clear it, and the 2 passes disappeared.
 
 The Bollinger band fade then ran under the stricter gate. With default settings it scored a Sharpe
 of -0.101 and a profit factor of 0.75 on S&P 500 e-mini futures over 41 days, and -0.107 and 0.74
@@ -119,7 +119,7 @@ works *inside a single study*: it corrects for the 36 cells in this sweep or the
 that screen. None of them can see that the opening-range sweep, the FX reversion screen and the
 Bollinger sweep were all part of one long search by one person. That count lived nowhere.
 
-A platform that hosts the version history already observes it. See [`../demo/`](../demo/) for a
-pure-noise strategy that looks excellent until the trials recorded in git are counted, and
-[`../pseudocode/validation-gate.md`](../pseudocode/validation-gate.md) for what Ophir checks today
-versus what the platform would add.
+A platform that records every edit to a methodology's version history would observe it. See
+[`../demo/`](../demo/) for a pure-noise strategy that looks excellent until the trials recorded in
+git are counted, and [`../pseudocode/validation-gate.md`](../pseudocode/validation-gate.md) for
+what Ophir checks today versus what the platform would add.
