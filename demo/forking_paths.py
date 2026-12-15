@@ -211,6 +211,9 @@ def format_receipt(r: Receipt) -> str:
     )
     shown = "PASS" if r.passes_self_reported else "FAIL"
     known = "PASS" if r.passes_observed else "FAIL"
+    def row(label: str, value: str) -> str:
+        return f"  {label:<27} {value}"
+
     lines = [
         rule,
         "  FORKING PATHS - validation receipt",
@@ -218,15 +221,15 @@ def format_receipt(r: Receipt) -> str:
         "",
         "  What the author shows",
         thin,
-        f"  Best strategy:               trial_{r.best_trial:04d}",
-        f"  Headline Sharpe (annual):    {r.headline_sharpe:>8.2f}",
-        f"  PSR, 1 trial reported:       {r.psr_self_reported:>8.3f}   [{shown}]",
+        row("Best strategy:", f"trial_{r.best_trial:04d}"),
+        row("Headline Sharpe (annual):", f"{r.headline_sharpe:.2f}"),
+        row("PSR, 1 trial reported:", f"{r.psr_self_reported:.3f}   [{shown}]"),
         "",
         "  What the platform knows",
         thin,
-        f"  Trials observed in history: {r.trials_observed}",
-        f"  Deflated Sharpe (DSR):       {r.dsr_observed:>8.3f}   [{known}]",
-        f"  Verdict: {verdict}",
+        row("Trials observed in history:", str(r.trials_observed)),
+        row("Deflated Sharpe (DSR):", f"{r.dsr_observed:.3f}   [{known}]"),
+        row("Verdict:", verdict),
         "",
         rule,
         "  Every strategy here is pure noise. Method: Bailey & Lopez de Prado",
@@ -256,7 +259,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--trials", type=_min_int(1), default=200, help="strategies tried (default 200)")
     parser.add_argument("--seed", type=int, default=42, help="random seed (default 42)")
-    parser.add_argument("--days", type=_min_int(3), default=1260, help="days per strategy (default 1260)")
+    parser.add_argument("--days", type=_min_int(3), default=1260, help="days per strategy (default 1260); very short samples can make noise look significant")
     args = parser.parse_args(argv)
     try:
         receipt = run(args.trials, args.seed, args.days)
