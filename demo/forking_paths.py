@@ -100,6 +100,8 @@ def _run_git(repo: Path, *args: str, stdin: bytes | None = None) -> str:
     if exe is None:
         raise GitUnavailable("git was not found on PATH")
     env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    for var in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
+        env.pop(var, None)  # an inherited repo location would redirect every command
     try:
         done = subprocess.run(
             [exe, "-c", "commit.gpgsign=false", *args],
@@ -258,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
         description="Show a pure-noise strategy collapse once its trial count is applied.",
     )
     parser.add_argument("--trials", type=_min_int(1), default=200, help="strategies tried (default 200)")
-    parser.add_argument("--seed", type=int, default=42, help="random seed (default 42)")
+    parser.add_argument("--seed", type=_min_int(0), default=42, help="random seed (default 42)")
     parser.add_argument("--days", type=_min_int(3), default=1260, help="days per strategy (default 1260); very short samples can make noise look significant")
     args = parser.parse_args(argv)
     try:

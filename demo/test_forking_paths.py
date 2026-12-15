@@ -93,6 +93,17 @@ def test_ignores_user_git_config(tmp_path, monkeypatch):
     assert count_trials(repo) == 5
 
 
+def test_ignores_inherited_git_location(tmp_path, monkeypatch):
+    bogus = tmp_path / "bogus"
+    monkeypatch.setenv("GIT_DIR", str(bogus / "git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(bogus / "tree"))
+    monkeypatch.setenv("GIT_INDEX_FILE", str(bogus / "index"))
+    repo = tmp_path / "repo"
+    write_trial_history(repo, _strategies(5), seed=7)
+    assert count_trials(repo) == 5
+    assert not bogus.exists()
+
+
 def test_missing_git_raises(tmp_path, monkeypatch):
     empty = tmp_path / "empty"
     empty.mkdir()
@@ -132,7 +143,7 @@ def test_receipt_text():
 
 
 def test_cli_rejects_bad_args():
-    for args in (["--trials", "0"], ["--days", "2"]):
+    for args in (["--trials", "0"], ["--days", "2"], ["--seed", "-1"]):
         with pytest.raises(SystemExit) as exc:
             main(args)
         assert exc.value.code == 2
